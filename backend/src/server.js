@@ -4,10 +4,13 @@ import express from "express";
 import connectToDB from "./config/db/connectToDB.js";
 import errorMiddleware from "./middlewares/errorMiddleware.js";
 import authRoutes from "./routes/authRoutes.js";
+import freelancerRoutes from "./routes/freelancerRoutes.js";
 import cookieParser from "cookie-parser";
 
 const app = express();
 connectToDB();
+app.use("/api/v1/auth", authRoutes);
+app.use("/api/v1/freelancer", freelancerRoutes);
 
 // Add your global middlewares and routes here
 app.use(express.json());
